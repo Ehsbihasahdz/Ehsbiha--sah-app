@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>احسبيها صح ✨</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#fffaf7;color:#2b2422}
+button,input,select{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(135deg,#8e3156,#c96d7f);color:#fff;padding:22px 16px;position:sticky;top:0;z-index:5}
+.top .brand{font-size:25px;font-weight:900}.top p{margin:5px 0 0;opacity:.92;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:18px 14px 80px}
+.card{background:#fff;border:1px solid #f0e3df;border-radius:20px;padding:17px;margin:12px 0;box-shadow:0 8px 25px rgba(90,50,40,.06)}
+h2{font-size:19px;margin:0 0 13px}.muted{color:#7b6e6a;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input,select{width:100%;border:1px solid #e6d9d5;border-radius:12px;padding:11px;background:#fff}
+.row{display:flex;gap:8px;align-items:end}.row>*:first-child{flex:1}.small{width:92px!important}
+.btn{border:0;border-radius:13px;padding:11px 15px;font-weight:800}
+.primary{background:#9d3f60;color:#fff}.secondary{background:#f5e9e7;color:#6e3948}.danger{background:#fff0ef;color:#a33d34}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 14px;background:#fff;border-bottom:1px solid #eee;position:sticky;top:78px;z-index:4}
+nav button{white-space:nowrap;border:0;background:#f7efed;color:#6b5752;border-radius:999px;padding:9px 13px;font-weight:800}
+nav button.active{background:#9d3f60;color:#fff}
+.tab{display:none}.tab.active{display:block}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.kpi{background:#fff;border:1px solid #f0e3df;border-radius:17px;padding:15px}.kpi b{display:block;font-size:21px;color:#9d3f60;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:9px 5px;border-bottom:1px solid #eee;text-align:right}th{color:#725e58}
+.total{font-size:25px;font-weight:900;color:#9d3f60}.note{background:#fff7e8;border:1px solid #f1dfb8;padding:12px;border-radius:13px;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modalbox{max-width:430px;width:100%;background:#fff;border-radius:22px;padding:20px}.modalbox h2{color:#9d3f60}
+.hidden{display:none!important}.footer{text-align:center;color:#897b76;font-size:12px;margin-top:25px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.row{flex-wrap:wrap}.small{width:100%!important}.top{position:relative}nav{top:0}}
+</style>
+</head>
+<body>
+<div id="activation" class="modal">
+  <div class="modalbox">
+    <h2>تفعيل «احسبيها صح» ✨</h2>
+    <p class="muted">أدخلي كود التفعيل الذي استلمته بعد الشراء.</p>
+    <input id="lic" placeholder="مثال: EHS-7K4P-92XM" style="direction:ltr;text-align:center;margin:8px 0">
+    <button class="btn primary" style="width:100%" onclick="activate()">تفعيل المنتج</button>
+    <p id="licmsg" class="muted" style="color:#a33d34"></p>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap" style="padding:0 14px">
+    <div class="brand">احسبيها صح ✨</div>
+    <p>احسبي التكلفة الحقيقية • حددي سعر البيع • اعرفي الربح</p>
+  </div>
+</header>
+
+<nav>
+<button class="active" onclick="tab('calc',this)">الحساب</button>
+<button onclick="tab('products',this)">منتجاتي</button>
+<button onclick="tab('orders',this)">الطلبيات</button>
+<button onclick="tab('profits',this)">الأرباح</button>
+<button onclick="tab('help',this)">المساعدة</button>
+</nav>
+
+<main class="wrap">
+<section id="calc" class="tab active">
+<div class="card">
+<h2>احسبي منتوجك</h2>
+<div class="grid">
+<div class="full"><label>اسم المنتوج</label><input id="pname" placeholder="مثال: كيكة شوكولا"></div>
+<div><label>عدد الوحدات</label><input id="qty" type="number" min="1" value="1"></div>
+<div><label>هامش الربح %</label><input id="margin" type="number" min="0" value="30"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>المكونات / المواد</h2>
+<div id="ings"></div>
+<button class="btn secondary" onclick="addIng()">+ إضافة مكوّن</button>
+</div>
+
+<div class="card">
+<h2>مصاريف إضافية</h2>
+<div class="grid">
+<div><label>التغليف (دج)</label><input id="pack" type="number" min="0" value="0"></div>
+<div><label>غاز / كهرباء (دج)</label><input id="energy" type="number" min="0" value="0"></div>
+<div><label>التوصيل (دج)</label><input id="delivery" type="number" min="0" value="0"></div>
+<div><label>مصاريف أخرى (دج)</label><input id="other" type="number" min="0" value="0"></div>
+<div class="full"><label>قيمة وقتك / خدمتك (دج)</label><input id="labor" type="number" min="0" value="0"></div>
+</div>
+</div>
+
+<div class="card">
+<button class="btn primary" style="width:100%;font-size:16px" onclick="calculate()">احسبي النتيجة</button>
+<div id="result" style="margin-top:15px"></div>
+</div>
+</section>
+
+<section id="products" class="tab">
+<div class="card"><h2>منتجاتي المحفوظة</h2><div id="plist" class="muted">ما كاين حتى منتوج محفوظ.</div></div>
+</section>
+
+<section id="orders" class="tab">
+<div class="card">
+<h2>إضافة طلبية</h2>
+<div class="grid">
+<div><label>اسم الزبونة</label><input id="customer" placeholder="مثال: سارة"></div>
+<div><label>المنتوج</label><input id="orderProduct" placeholder="كيكة شوكولا"></div>
+<div><label>المبلغ (دج)</label><input id="orderAmount" type="number" min="0"></div>
+<div><label>التكلفة (دج)</label><input id="orderCost" type="number" min="0"></div>
+</div>
+<button class="btn primary" style="margin-top:12px" onclick="addOrder()">حفظ الطلبية</button>
+</div>
+<div class="card"><h2>الطلبيات</h2><div id="olist" class="muted">ما كاين حتى طلبية.</div></div>
+</section>
+
+<section id="profits" class="tab">
+<div class="kpis">
+<div class="kpi">إجمالي المبيعات<b id="sales">0 دج</b></div>
+<div class="kpi">إجمالي التكاليف<b id="costs">0 دج</b></div>
+<div class="kpi">الربح<b id="profit">0 دج</b></div>
+<div class="kpi">عدد الطلبيات<b id="ocount">0</b></div>
+</div>
+<div class="card"><p class="muted">هذا التقرير يعتمد على الطلبيات التي سجلتيها داخل المنتج.</p></div>
+</section>
+
+<section id="help" class="tab">
+<div class="card">
+<h2>كيفاش تستعمليها؟</h2>
+<p>1) اكتبي اسم المنتوج وعدد الوحدات.</p>
+<p>2) أضيفي كل مكوّن مع كميته وثمن الكمية المستعملة.</p>
+<p>3) أضيفي التغليف والغاز/الكهرباء والتوصيل ووقتك إذا حبيتي.</p>
+<p>4) اختاري هامش الربح واضغطي «احسبي النتيجة».</p>
+<p>5) احفظي المنتج أو سجلي الطلبية باش تتابعي الربح.</p>
+<div class="note">نصيحة: دخلي المصاريف الحقيقية قدر الإمكان، لأن الربح الصحيح ما يتحسبش من المكونات وحدها.</div>
+</div>
+<div class="card">
+<h2>مهم</h2>
+<p class="muted">بياناتك محفوظة محلياً على نفس الجهاز والمتصفح في هذه النسخة. إذا مسحتي بيانات المتصفح قد تضيع البيانات. احتفظي بسجل خارجي للطلبات المهمة.</p>
+</div>
+</section>
+<div class="footer">احسبيها صح ✨ — أداة مساعدة للمشاريع المنزلية</div>
+</main>
+
+<script>
+const KEY='ehs_products_vfinal', ORD='ehs_orders_vfinal', LIC='ehs_license_vfinal';
+function money(n){return Math.round(Number(n)||0).toLocaleString('ar-DZ')+' دج'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tab(id,btn){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');if(id==='products')renderProducts();if(id==='orders')renderOrders();if(id==='profits')renderProfits()}
+function addIng(name='',qty='',price=''){let d=document.createElement('div');d.className='row';d.style.marginBottom='9px';d.innerHTML=`<input placeholder="اسم المكوّن" value="${esc(name)}"><input class="small" type="number" min="0" placeholder="الكمية" value="${qty}"><input class="small" type="number" min="0" placeholder="ثمنه دج" value="${price}"><button class="btn danger" onclick="this.parentElement.remove()">حذف</button>`;document.getElementById('ings').appendChild(d)}
+addIng();
+function getCalc(){
+ let rows=[...document.querySelectorAll('#ings .row')];
+ let ingredients=rows.map(r=>({name:r.children[0].value,qty:+r.children[1].value,price:+r.children[2].value})).filter(x=>x.name||x.price);
+ let ing=ingredients.reduce((s,x)=>s+(x.price||0),0);
+ let extras=['pack','energy','delivery','other','labor'].reduce((s,id)=>s+(+document.getElementById(id).value||0),0);
+ let qty=Math.max(1,+document.getElementById('qty').value||1), margin=Math.max(0,+document.getElementById('margin').value||0);
+ let total=ing+extras, unit=total/qty, sell=unit*(1+margin/100), profit=sell-unit;
+ return {name:document.getElementById('pname').value||'منتوج بدون اسم',qty,margin,ingredients,ing,extras,total,unit,sell,profit,fullProfit:profit*qty};
+}
+function calculate(){
+ let c=getCalc();
+ document.getElementById('result').innerHTML=`<div class="kpis">
+<div class="kpi">تكلفة المكونات<b>${money(c.ing)}</b></div>
+<div class="kpi">المصاريف الإضافية<b>${money(c.extras)}</b></div>
+<div class="kpi">التكلفة الكاملة<b>${money(c.total)}</b></div>
+<div class="kpi">التكلفة / الوحدة<b>${money(c.unit)}</b></div>
+</div><div class="card" style="margin:12px 0 0;background:#fff7fb">
+<div class="muted">سعر البيع المقترح للوحدة</div><div class="total">${money(c.sell)}</div>
+<div class="muted">الربح في الوحدة: ${money(c.profit)} — الربح في كامل الكمية: ${money(c.fullProfit)}</div>
+<button class="btn primary" style="margin-top:12px" onclick="saveProduct()">حفظ هذا المنتوج</button>
+</div>`;
+}
+function saveProduct(){let c=getCalc();let a=JSON.parse(localStorage.getItem(KEY)||'[]');a.unshift({...c,id:Date.now()});localStorage.setItem(KEY,JSON.stringify(a));alert('تم حفظ المنتوج ✨')}
+function renderProducts(){let a=JSON.parse(localStorage.getItem(KEY)||'[]');let el=document.getElementById('plist');if(!a.length){el.textContent='ما كاين حتى منتوج محفوظ.';return}el.innerHTML=a.map((p,i)=>`<div class="card" style="margin:8px 0"><b>${esc(p.name)}</b><div class="muted">التكلفة: ${money(p.total)} — سعر مقترح: ${money(p.sell)} — الربح: ${money(p.profit)}/وحدة</div><button class="btn danger" style="margin-top:8px" onclick="delP(${i})">حذف</button></div>`).join('')}
+function delP(i){let a=JSON.parse(localStorage.getItem(KEY)||'[]');a.splice(i,1);localStorage.setItem(KEY,JSON.stringify(a));renderProducts()}
+function addOrder(){let customer=document.getElementById('customer').value.trim(), product=document.getElementById('orderProduct').value.trim(), amount=+document.getElementById('orderAmount').value||0,cost=+document.getElementById('orderCost').value||0;if(!customer||!product||!amount){alert('كملي اسم الزبونة والمنتوج والمبلغ.');return}let a=JSON.parse(localStorage.getItem(ORD)||'[]');a.unshift({customer,product,amount,cost,date:new Date().toLocaleDateString('ar-DZ'),id:Date.now()});localStorage.setItem(ORD,JSON.stringify(a));document.getElementById('customer').value='';document.getElementById('orderProduct').value='';document.getElementById('orderAmount').value='';document.getElementById('orderCost').value='';renderOrders();alert('تم حفظ الطلبية ✨')}
+function renderOrders(){let a=JSON.parse(localStorage.getItem(ORD)||'[]');let el=document.getElementById('olist');if(!a.length){el.textContent='ما كاين حتى طلبية.';return}el.innerHTML=`<table><tr><th>الزبونة</th><th>المنتوج</th><th>المبلغ</th><th>الربح</th><th>التاريخ</th></tr>${a.map((o,i)=>`<tr><td>${esc(o.customer)}</td><td>${esc(o.product)}</td><td>${money(o.amount)}</td><td>${money(o.amount-o.cost)}</td><td>${esc(o.date)}</td></tr>`).join('')}</table>`}
+function renderProfits(){let a=JSON.parse(localStorage.getItem(ORD)||'[]');let s=a.reduce((x,o)=>x+o.amount,0),c=a.reduce((x,o)=>x+o.cost,0);document.getElementById('sales').textContent=money(s);document.getElementById('costs').textContent=money(c);document.getElementById('profit').textContent=money(s-c);document.getElementById('ocount').textContent=a.length}
+const VALID_CODES=["EHS-GGC5-G8AD","EHS-VLZP-L26Y","EHS-RTDM-TNMG","EHS-96KC-WASD","EHS-JPB3-MNXY","EHS-QBQR-M4LJ","EHS-A8DL-QZZV","EHS-STGW-ADBY","EHS-WRNL-4MJ4","EHS-MYVP-NLYG","EHS-F4GH-VQQQ","EHS-99X5-9ML8","EHS-8YXC-RVQZ","EHS-2U9R-TJNV","EHS-V3Z2-8CNH","EHS-3FJL-5JJL","EHS-KSWH-PQJL","EHS-37TU-AD5N","EHS-GWCJ-LPNU","EHS-7GVS-RE9D","EHS-H2PK-6RWA","EHS-M7QF-3ZTX","EHS-4NVC-K8LP","EHS-Y5RD-2WQJ","EHS-9TLM-V6XB","EHS-P3GK-7NHS","EHS-C8QZ-5JRM","EHS-X4WF-9KTD","EHS-B6YP-2VGN","EHS-L9SR-8CJM"];
+function activate(){let v=document.getElementById('lic').value.trim().toUpperCase();if(VALID_CODES.includes(v)){localStorage.setItem(LIC,v);document.getElementById('activation').classList.add('hidden');}else document.getElementById('licmsg').textContent='الكود غير صحيح أو غير موجود. تأكدي من كتابته كما وصل لك.'}
+if(localStorage.getItem(LIC))document.getElementById('activation').classList.add('hidden');
+</script>
+</body></html>
