@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#965743"><meta name="description" content="احسبيها صح: حاسبة التكلفة والتسعير والطلبات والأرباح"><title>احسبيها صح</title>
+<style>
+:root{--bg:#fff8f4;--card:#fff;--ink:#3e2b24;--muted:#806b62;--main:#965743;--soft:#f4e2da;--line:#ead7cf;--ok:#496b50}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+.app{max-width:650px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 35px #6c4b3a12}
+header{background:linear-gradient(135deg,#8c4d3c,#b8765f);color:#fff;padding:28px 22px 20px;border-radius:0 0 28px 28px}
+.brand{font-size:29px;font-weight:900}.sub{font-size:13px;opacity:.95;margin-top:6px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:14px 16px;background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}
+nav button{border:0;background:#f7eee9;color:#60483f;border-radius:12px;padding:10px 4px;font-size:11px;font-weight:700}nav button.active{background:var(--main);color:#fff}
+main{padding:18px}.view{display:none}.view.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 5px 22px #6c4b3a0b}
+h2{font-size:18px;margin:0 0 14px}.pill{display:inline-block;background:var(--soft);padding:6px 10px;border-radius:20px;font-size:11px;margin-bottom:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}label{display:block;font-size:12px;color:#6f574e;margin:10px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #dfcec7;border-radius:11px;font-size:14px;background:#fff}
+button{font-family:inherit;cursor:pointer}.choice{border:1px solid var(--line);background:#fff8f4;border-radius:13px;padding:13px 7px;color:var(--ink)}.choice.active{background:var(--main);color:#fff;border-color:var(--main)}
+.primary{width:100%;border:0;background:var(--main);color:#fff;border-radius:12px;padding:13px;font-weight:800;margin-top:12px}
+.secondary{width:100%;border:1px solid var(--line);background:#fff8f4;color:#5c433a;border-radius:12px;padding:12px;margin-top:9px}
+.danger{background:#fff0ed;border:1px solid #eed2ca;color:#9a4b3b;border-radius:10px;padding:9px}.item{display:grid;grid-template-columns:1.1fr .7fr .9fr auto;gap:7px;margin:8px 0}.item input{min-width:0}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result{background:#fff8f4;border-radius:14px;padding:12px}.result span{display:block;color:var(--muted);font-size:11px}.result b{display:block;font-size:18px;margin-top:5px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff8f4;border:1px solid var(--line);border-radius:13px;padding:11px;margin:8px 0}.row small{display:block;color:var(--muted);margin-top:4px}.tag{font-size:11px;background:#eaded8;border-radius:20px;padding:5px 8px;white-space:nowrap}
+.note{font-size:11px;line-height:1.8;color:var(--muted)}.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#3f2b24;color:#fff;padding:11px 15px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1}
+.ad{margin:10px 0;padding:10px;border:1px dashed #d7bdb2;border-radius:12px;text-align:center;color:#8a7067;font-size:11px;background:#fffaf7}
+.premium{background:linear-gradient(135deg,#fff1df,#f8dfd1);border:1px solid #e7c9b7}
+@media(max-width:420px){.item{grid-template-columns:1fr 1fr}.item input:first-child{grid-column:1/-1}.item button{grid-column:2}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">احسبيها صح ✨</div><div class="sub">احسبي التكلفة، سعّري بذكاء، وتابعي ربحك</div></header>
+<nav>
+<button class="active" data-view="calc">🧮 الحاسبة</button><button data-view="products">📦 منتجاتي</button>
+<button data-view="orders">🧾 طلباتي</button><button data-view="report">📊 أرباحي</button>
+</nav>
+<main>
+<div id="adTop" class="ad">إعلان — النسخة المجانية</div><div id="premiumBar" class="card premium" style="display:none"><b>💎 Premium مفعّلة</b><div class="note">الإعلانات متوقفة على هذا الجهاز.</div></div>
+
+<section id="calc" class="view active">
+<div class="card"><span class="pill">1 · المنتج</span><h2>شنو راكي تحسبي؟</h2>
+<div class="grid2" id="types"><button class="choice active">🍰 كيك</button><button class="choice">🧁 حلويات</button><button class="choice">🥐 مملحات</button><button class="choice">🍪 بسكويت</button></div>
+<label>اسم المنتج</label><input id="pname" placeholder="مثال: كيك شوكولا 20 سم"></div>
+
+<div class="card"><span class="pill">2 · المكونات</span><h2>احسبي المواد</h2><div id="items"></div>
+<button class="secondary" id="add">＋ إضافة مادة</button>
+<div class="grid2"><div><label>عدد الوحدات الناتجة</label><input id="qty" type="number" min="1" value="1"></div>
+<div><label>هامش الربح المطلوب %</label><input id="margin" type="number" min="0" value="30"></div></div></div>
+
+<div class="card"><span class="pill">3 · المصاريف</span><div class="grid2">
+<div><label>التغليف</label><input id="pack" type="number" min="0" value="0"></div><div><label>غاز / كهرباء</label><input id="energy" type="number" min="0" value="0"></div>
+<div><label>التوصيل</label><input id="delivery" type="number" min="0" value="0"></div><div><label>مصاريف أخرى</label><input id="other" type="number" min="0" value="0"></div>
+</div></div>
+
+<div class="card"><span class="pill">4 · النتيجة</span><div class="results">
+<div class="result"><span>المكونات</span><b id="rIng">0 دج</b></div><div class="result"><span>التكلفة الكاملة</span><b id="rTotal">0 دج</b></div>
+<div class="result"><span>تكلفة الوحدة</span><b id="rUnit">0 دج</b></div><div class="result"><span>سعر البيع المقترح</span><b id="rPrice">0 دج</b></div>
+<div class="result"><span>الربح في الوحدة</span><b id="rProfit">0 دج</b></div><div class="result"><span>ربح الكمية</span><b id="rAll">0 دج</b></div>
+</div><button class="primary" id="calcBtn">احسبي النتيجة</button><button class="secondary" id="saveProduct">💾 حفظ المنتج</button></div>
+</section>
+
+<section id="products" class="view"><div class="card"><span class="pill">محفوظاتك</span><h2>منتجاتي</h2><div id="productList"></div></div></section>
+
+<section id="orders" class="view"><div class="card"><span class="pill">المبيعات</span><h2>أضيفي طلبية</h2>
+<label>المنتج</label><select id="orderProduct"></select><div class="grid2"><div><label>الكمية</label><input id="orderQty" type="number" min="1" value="1"></div><div><label>سعر البيع للوحدة</label><input id="orderPrice" type="number" min="0" value="0"></div></div>
+<button class="primary" id="addOrder">＋ تسجيل الطلبية</button></div><div class="card"><h2>آخر الطلبات</h2><div id="orderList"></div></div></section>
+
+<section id="report" class="view"><div class="card"><span class="pill">ملخصك</span><h2>أرباحي</h2><div class="results">
+<div class="result"><span>المبيعات</span><b id="sales">0 دج</b></div><div class="result"><span>التكلفة</span><b id="costs">0 دج</b></div>
+<div class="result"><span>الربح</span><b id="net">0 دج</b></div><div class="result"><span>الوحدات</span><b id="units">0</b></div></div></div>
+<div class="card premium"><h2>💎 Premium</h2><p class="note">بدون إعلانات + مزايا وتقارير متقدمة. فعّلي الكود الذي تحصلين عليه بعد الشراء.</p>
+<input id="license" placeholder="HSS-XXXX-XXXX" autocomplete="off"><button class="primary" id="activate">تفعيل النسخة الكاملة</button><div class="note" id="licenseMsg"></div></div></section>
+</main>
+</div>
+<div id="toast" class="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const money=n=>Math.round(n||0).toLocaleString('ar-DZ')+' دج';
+let premium=localStorage.getItem('ehs_premium')==='1';
+let products=JSON.parse(localStorage.getItem('ehs_products')||'[]'),orders=JSON.parse(localStorage.getItem('ehs_orders')||'[]');
+function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1800)}
+const CONFIG={SUPABASE_FUNCTION_URL:'https://YOUR_PROJECT.supabase.co/functions/v1/redeem',PRIVACY_URL:'https://YOUR-DOMAIN.example/privacy'};
+function ads(){ $('#adTop').style.display=premium?'none':'block'; $('#premiumBar').style.display=premium?'block':'none'; }
+function deviceId(){let id=localStorage.getItem('ehs_device_id');if(!id){id=crypto.randomUUID?crypto.randomUUID():('d-'+Date.now()+'-'+Math.random().toString(16).slice(2));localStorage.setItem('ehs_device_id',id)}return id}
+async function redeemRemote(code){
+  if(CONFIG.SUPABASE_FUNCTION_URL.includes('YOUR_PROJECT')) return {ok:false,error:'not_configured'};
+  try{const r=await fetch(CONFIG.SUPABASE_FUNCTION_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code,user_id:deviceId()})});return await r.json()}catch(e){return {ok:false,error:'network'}}
+}
+function addItem(name='',q='',p=''){let d=document.createElement('div');d.className='item';d.innerHTML=`<input placeholder="اسم المادة" value="${name}"><input type="number" min="0" placeholder="الكمية" value="${q}"><input type="number" min="0" placeholder="سعر الكمية" value="${p}"><button class="danger">×</button>`;d.querySelector('button').onclick=()=>{d.remove();calculate()};d.querySelectorAll('input').forEach(x=>x.oninput=calculate);$('#items').appendChild(d)}
+addItem('فرينة',1,100);addItem('سكر',1,120);addItem('بيض',1,250);addItem('شوكولا',1,300);$('#add').onclick=()=>addItem();
+$$('#types .choice').forEach(b=>b.onclick=()=>{$$('#types .choice').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+function calculate(){let ing=0;$$('#items .item').forEach(r=>ing+=(+r.children[1].value||0)*(+r.children[2].value||0));let total=ing+(+$('#pack').value||0)+(+$('#energy').value||0)+(+$('#delivery').value||0)+(+$('#other').value||0),qty=Math.max(1,+$('#qty').value||1),unit=total/qty,price=unit*(1+(+$('#margin').value||0)/100),profit=price-unit;[['rIng',ing],['rTotal',total],['rUnit',unit],['rPrice',price],['rProfit',profit],['rAll',profit*qty]].forEach(([id,v])=>$('#'+id).textContent=money(v));return {name:$('#pname').value.trim()||'منتج بدون اسم',type:$('.choice.active').textContent.trim(),total,qty,unit,price,profit}}
+$$('#calc input').forEach(x=>x.oninput=calculate);
+$('#calcBtn').onclick=()=>{calculate();toast('تم تحديث الحساب')};
+$('#saveProduct').onclick=()=>{let p=calculate(),i=products.findIndex(x=>x.name===p.name);i>=0?products[i]=p:products.push(p);localStorage.setItem('ehs_products',JSON.stringify(products));renderProducts();renderOrderProducts();toast('تم حفظ المنتج')};
+function renderProducts(){let e=$('#productList');e.innerHTML=products.length?products.map((p,i)=>`<div class="row"><div><b>${p.name}</b><small>${p.type} · تكلفة ${money(p.unit)} · بيع ${money(p.price)}</small></div><button class="danger" onclick="delP(${i})">حذف</button></div>`).join(''):'<div class="empty">مازال ما حفظتي حتى منتج.</div>'}
+window.delP=i=>{products.splice(i,1);localStorage.setItem('ehs_products',JSON.stringify(products));renderProducts();renderOrderProducts()};
+function renderOrderProducts(){$('#orderProduct').innerHTML=products.length?products.map((p,i)=>`<option value="${i}">${p.name} — ${money(p.price)}</option>`).join(''):'<option>احفظي منتجًا أولًا</option>'}
+$('#orderProduct').onchange=()=>{let p=products[+$('#orderProduct').value];if(p)$('#orderPrice').value=Math.round(p.price)}
+$('#addOrder').onclick=()=>{if(!products.length)return toast('احفظي منتجًا أولًا');let p=products[+$('#orderProduct').value],q=Math.max(1,+$('#orderQty').value||1),price=+$('#orderPrice').value||0;orders.unshift({date:new Date().toLocaleDateString('ar-DZ'),name:p.name,qty:q,price,cost:p.unit*q,sales:price*q,profit:(price-p.unit)*q});localStorage.setItem('ehs_orders',JSON.stringify(orders));renderOrders();renderReport();toast('تم تسجيل الطلبية')};
+function renderOrders(){let e=$('#orderList');e.innerHTML=orders.length?orders.slice(0,50).map(o=>`<div class="row"><div><b>${o.name}</b><small>${o.date} · ${o.qty} وحدة · ${money(o.sales)}</small></div><span class="tag">${o.profit>=0?'ربح':'خسارة'} ${money(Math.abs(o.profit))}</span></div>`).join(''):'<div class="empty">مازال ما سجلتي حتى طلبية.</div>'}
+function renderReport(){let s=0,c=0,u=0;orders.forEach(o=>{s+=o.sales;c+=o.cost;u+=o.qty});$('#sales').textContent=money(s);$('#costs').textContent=money(c);$('#net').textContent=money(s-c);$('#units').textContent=u}
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');$$('.view').forEach(v=>v.classList.remove('active'));$('#'+b.dataset.view).classList.add('active');renderProducts();renderOrderProducts();renderOrders();renderReport()});
+$('#activate').onclick=async()=>{let code=$('#license').value.trim().toUpperCase();let msg=$('#licenseMsg');msg.textContent='جاري التحقق...';if(!/^HSS-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)){msg.textContent='صيغة الكود غير صحيحة.';return}let r=await redeemRemote(code);if(r.ok){premium=true;localStorage.setItem('ehs_premium','1');localStorage.setItem('ehs_license',code);ads();msg.textContent='تم تفعيل Premium بنجاح.';toast('تم تفعيل النسخة الكاملة')}else if(r.error==='not_configured'){msg.textContent='الخادم غير مربوط بعد. ضعي رابط Supabase في CONFIG.'}else if(r.error==='used'){msg.textContent='هذا الكود مستعمل من قبل.'}else if(r.error==='invalid'){msg.textContent='الكود غير صالح.'}else{msg.textContent='تعذر التحقق الآن. حاولي مرة أخرى.'}};
+ads();if(localStorage.getItem('ehs_premium')==='1') $('#licenseMsg').textContent='Premium مفعّلة على هذا الجهاز.';renderProducts();renderOrderProducts();renderOrders();renderReport();calculate();
+</script>
+</body></html>
